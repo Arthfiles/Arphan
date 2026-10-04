@@ -1,0 +1,2358 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ARPHAN | Support Arphan</title>
+
+<style>
+/* =========================================================
+   ARPHAN — SUPPORT ARPHAN
+   Single HTML file
+   No external libraries
+   ========================================================= */
+
+:root {
+    --bg: #f7f8f5;
+    --surface: #ffffff;
+    --surface-soft: #f0f2ed;
+    --text: #17201b;
+    --muted: #68716b;
+    --line: #e3e7e2;
+    --accent: #6d856f;
+    --accent-dark: #3f5945;
+    --gold: #b89a5d;
+    --shadow: 0 20px 60px rgba(30, 45, 35, .09);
+    --radius: 24px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family:
+        Inter,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Arial,
+        sans-serif;
+    overflow-x: hidden;
+}
+
+/* =========================================================
+   CUSTOM CURSOR
+   ========================================================= */
+
+.cursor-dot {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    background: var(--accent-dark);
+    border-radius: 60%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+}
+
+.cursor-circle {
+    position: fixed;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--accent);
+    border-radius: 60%;
+    pointer-events: none;
+    z-index: 9998;
+    transform: translate(-50%, -50%);
+    transition:
+        width .25s ease,
+        height .25s ease,
+        background .25s ease;
+}
+
+body.cursor-active .cursor-circle {
+    width: 58px;
+    height: 58px;
+    background: rgba(225, 231, 226, 0.08);
+}
+
+@media (max-width: 800px) {
+    .cursor-dot,
+    .cursor-circle {
+        display: none;
+    }
+}
+
+/* =========================================================
+   BACKGROUND
+   ========================================================= */
+
+.blob {
+    position: fixed;
+    width: 450px;
+    height: 450px;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: .35;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.blob.one {
+    background: #dce8dc;
+    top: -180px;
+    right: -100px;
+}
+
+.blob.two {
+    background: #eee4cc;
+    bottom: -200px;
+    left: -130px;
+}
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    height: 76px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6vw;
+    background: rgba(247,248,245,.82);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(227,231,226,.8);
+}
+
+.logo {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: .24em;
+}
+
+.logo small {
+    display: block;
+    margin-top: 2px;
+    color: var(--muted);
+    font-size: 8px;
+    letter-spacing: .18em;
+    font-weight: 500;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--muted);
+    font-size: 13px;
+    transition: .25s ease;
+}
+
+.nav-links a:hover {
+    color: var(--text);
+}
+
+.nav-support {
+    border: 0;
+    padding: 11px 18px;
+    border-radius: 100px;
+    background: var(--text);
+    color: white;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.nav-support:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(23,32,27,.15);
+}
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.hero {
+    min-height: 650px;
+    padding: 90px 6vw 80px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 70px;
+    align-items: center;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.hero-content {
+    animation: revealUp .10s ease both;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--accent-dark);
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-weight: 700;
+}
+
+.eyebrow::before {
+    content: "";
+    width: 25px;
+    height: 1px;
+    background: var(--accent);
+}
+
+.hero h1 {
+    margin-top: 20px;
+    max-width: 800px;
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: .96;
+    letter-spacing: -.065em;
+    font-weight: 500;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero-description {
+    max-width: 620px;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 34px;
+}
+
+.primary-button,
+.secondary-button {
+    border-radius: 100px;
+    padding: 14px 23px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.primary-button {
+    border: 1px solid var(--text);
+    background: var(--text);
+    color: white;
+}
+
+.secondary-button {
+    border: 1px solid var(--line);
+    background: white;
+    color: var(--text);
+}
+
+.primary-button:hover,
+.secondary-button:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+}
+
+/* =========================================================
+   HERO VISUAL
+   ========================================================= */
+
+.hero-visual {
+    position: relative;
+    min-height: 470px;
+    display: grid;
+    place-items: center;
+}
+
+.orbit {
+    position: absolute;
+    width: 390px;
+    height: 390px;
+    border: 1px solid rgba(109,133,111,.18);
+    border-radius: 50%;
+    animation: rotate 22s linear infinite;
+}
+
+.orbit::before {
+    content: "";
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--gold);
+    border-radius: 50%;
+    top: 30px;
+    left: 50%;
+    box-shadow: 0 0 20px rgba(184,154,93,.45);
+}
+
+.support-card {
+    position: relative;
+    width: min(390px, 90%);
+    padding: 38px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.82);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,.8);
+    box-shadow: 0 35px 90px rgba(30,45,35,.13);
+    transform: rotate(2deg);
+    transition: .5s ease;
+}
+
+.support-card:hover {
+    transform: rotate(0deg) translateY(-8px);
+}
+
+.support-symbol {
+    width: 62px;
+    height: 62px;
+    display: grid;
+    place-items: center;
+    border-radius: 20px;
+    background: var(--surface-soft);
+    font-size: 27px;
+    margin-bottom: 25px;
+}
+
+.support-card h3 {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -.04em;
+}
+
+.support-card p {
+    margin-top: 10px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.mini-stat {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+}
+
+.mini-stat strong {
+    font-size: 21px;
+}
+
+.mini-stat span {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* =========================================================
+   SECTION
+   ========================================================= */
+
+.section {
+    padding: 90px 6vw;
+    max-width: 1500px;
+    margin: auto;
+}
+
+.section-heading {
+    max-width: 700px;
+    margin-bottom: 45px;
+}
+
+.section-heading .eyebrow {
+    margin-bottom: 15px;
+}
+
+.section-heading h2 {
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1;
+    letter-spacing: -.055em;
+    font-weight: 500;
+}
+
+.section-heading p {
+    margin-top: 16px;
+    color: var(--muted);
+    line-height: 1.75;
+}
+
+/* =========================================================
+   DONATION AREA
+   ========================================================= */
+
+.donation-layout {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.impact-panel {
+    padding: 38px;
+    min-height: 600px;
+    border-radius: var(--radius);
+    background: var(--text);
+    color: white;
+    position: sticky;
+    top: 100px;
+    overflow: hidden;
+}
+
+.impact-panel::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: rgba(109,133,111,.25);
+    filter: blur(40px);
+    right: -100px;
+    bottom: -100px;
+}
+
+.impact-panel .eyebrow {
+    color: #c9d9ca;
+}
+
+.impact-panel h3 {
+    margin-top: 20px;
+    font-size: 36px;
+    line-height: 1.05;
+    letter-spacing: -.05em;
+    font-weight: 500;
+}
+
+.impact-list {
+    margin-top: 35px;
+}
+
+.impact-item {
+    display: flex;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+}
+
+.impact-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: rgba(255,255,255,.08);
+}
+
+.impact-item strong {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.impact-item p {
+    margin-top: 4px;
+    color: rgba(255,255,255,.6);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================================
+   DONATION FORM
+   ========================================================= */
+
+.donation-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 38px;
+    box-shadow: var(--shadow);
+}
+
+.donation-toggle {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 5px;
+    background: var(--surface-soft);
+    border-radius: 14px;
+    margin-bottom: 30px;
+}
+
+.toggle-button {
+    border: 0;
+    padding: 14px;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-weight: 600;
+    transition: .3s ease;
+}
+
+.toggle-button.active {
+    background: white;
+    color: var(--text);
+    box-shadow: 0 5px 15px rgba(0,0,0,.06);
+}
+
+.form-title {
+    font-size: 27px;
+    letter-spacing: -.035em;
+    font-weight: 500;
+}
+
+.form-description {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+.amount-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    margin-top: 25px;
+}
+
+.amount {
+    padding: 14px 5px;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--text);
+    transition: .25s ease;
+}
+
+.amount:hover,
+.amount.selected {
+    border-color: var(--accent);
+    background: #f0f5f0;
+    transform: translateY(-2px);
+}
+
+.custom-amount {
+    width: 100%;
+    margin-top: 10px;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    outline: none;
+    font-size: 14px;
+    transition: .25s ease;
+}
+
+.custom-amount:focus {
+    border-color: var(--accent);
+}
+
+.field {
+    margin-top: 18px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+}
+
+.field input,
+.field textarea,
+.field select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid var(--line);
+    background: #fcfdfb;
+    border-radius: 12px;
+    outline: none;
+    font-family: inherit;
+    color: var(--text);
+    transition: .25s ease;
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+    border-color: var(--accent);
+    background: white;
+}
+
+.address-section {
+    display: none;
+    margin-top: 25px;
+    padding: 20px;
+    background: #f5f7f3;
+    border-radius: 17px;
+    border: 1px solid var(--line);
+    animation: revealUp .35s ease;
+}
+
+.address-section.show {
+    display: block;
+}
+
+.address-title {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.address-description {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.address-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.donation-submit {
+    width: 100%;
+    margin-top: 25px;
+    padding: 16px;
+    border: 0;
+    border-radius: 14px;
+    background: var(--text);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+.donation-submit:hover {
+    background: var(--accent-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(63,89,69,.2);
+}
+
+.secure-note {
+    text-align: center;
+    margin-top: 13px;
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* =========================================================
+   IMPACT CARDS
+   ========================================================= */
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+}
+
+.impact-card {
+    padding: 28px;
+    min-height: 210px;
+    border: 1px solid var(--line);
+    background: white;
+    border-radius: var(--radius);
+    transition: .35s ease;
+}
+
+.impact-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--shadow);
+}
+
+.impact-card .number {
+    font-size: 42px;
+    letter-spacing: -.06em;
+    font-weight: 500;
+}
+
+.impact-card h3 {
+    margin-top: 18px;
+    font-size: 16px;
+}
+
+.impact-card p {
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   MONTHLY THANK YOU
+   ========================================================= */
+
+.thankyou {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 45px;
+    align-items: center;
+    padding: 55px;
+    border-radius: 30px;
+    background: #eaf0e8;
+    overflow: hidden;
+}
+
+.thankyou-copy h2 {
+    font-size: clamp(35px, 4vw, 54px);
+    line-height: 1;
+    letter-spacing: -.05em;
+    font-weight: 500;
+}
+
+.thankyou-copy p {
+    margin-top: 17px;
+    max-width: 530px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.note-preview {
+    position: relative;
+    min-height: 330px;
+    display: grid;
+    place-items: center;
+}
+
+.note {
+    width: min(330px, 100%);
+    padding: 32px;
+    background: #fffdf6;
+    border: 1px solid #ebe5d5;
+    box-shadow: 0 25px 50px rgba(30,45,35,.12);
+    transform: rotate(-4deg);
+    transition: .4s ease;
+}
+
+.note:hover {
+    transform: rotate(0deg) translateY(-7px);
+}
+
+.note-top {
+    display: flex;
+    justify-content: space-between;
+    color: var(--gold);
+    font-size: 11px;
+}
+
+.note h3 {
+    margin-top: 38px;
+    font-family: Georgia, serif;
+    font-size: 28px;
+    font-weight: 500;
+}
+
+.note p {
+    margin-top: 12px;
+    color: #65655c;
+    font-family: Georgia, serif;
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.note-signature {
+    margin-top: 25px;
+    color: var(--accent-dark);
+    font-family: Georgia, serif;
+}
+
+/* =========================================================
+   HOW IT WORKS
+   ========================================================= */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.step {
+    position: relative;
+    padding: 32px;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+}
+
+.step-number {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: .12em;
+}
+
+.step h3 {
+    margin-top: 55px;
+    font-size: 20px;
+}
+
+.step p {
+    margin-top: 9px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+/* =========================================================
+   FAQ
+   ========================================================= */
+
+.faq {
+    max-width: 850px;
+}
+
+.faq-item {
+    border-bottom: 1px solid var(--line);
+}
+
+.faq-question {
+    width: 100%;
+    padding: 22px 0;
+    border: 0;
+    background: transparent;
+    display: flex;
+    justify-content: space-between;
+    text-align: left;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.8;
+    transition: max-height .35s ease;
+}
+
+.faq-item.open .faq-answer {
+    max-height: 200px;
+    padding-bottom: 20px;
+}
+
+.faq-plus {
+    font-size: 20px;
+    transition: transform .3s ease;
+}
+
+.faq-item.open .faq-plus {
+    transform: rotate(45deg);
+}
+
+/* =========================================================
+   CTA
+   ========================================================= */
+
+.final-cta {
+    margin: 50px 6vw 90px;
+    padding: 80px 30px;
+    text-align: center;
+    border-radius: 32px;
+    background: var(--text);
+    color: white;
+    overflow: hidden;
+    position: relative;
+}
+
+.final-cta::before {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border-radius: 50%;
+    background: rgba(109,133,111,.25);
+    filter: blur(50px);
+    left: 50%;
+    top: -250px;
+    transform: translateX(-50%);
+}
+
+.final-cta h2 {
+    position: relative;
+    font-size: clamp(40px, 6vw, 72px);
+    letter-spacing: -.06em;
+    line-height: 1;
+    font-weight: 500;
+}
+
+.final-cta p {
+    position: relative;
+    max-width: 600px;
+    margin: 20px auto 30px;
+    color: rgba(255,255,255,.6);
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+footer {
+    padding: 30px 6vw;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .08em;
+}
+
+/* =========================================================
+   SUCCESS MODAL
+   ========================================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: none;
+    place-items: center;
+    padding: 20px;
+    background: rgba(23,32,27,.45);
+    backdrop-filter: blur(10px);
+}
+
+.modal.show {
+    display: grid;
+}
+
+.modal-box {
+    width: min(480px, 100%);
+    padding: 42px;
+    border-radius: 28px;
+    background: white;
+    text-align: center;
+    box-shadow: 0 30px 90px rgba(0,0,0,.2);
+    animation: modalIn .4s ease;
+}
+
+.success-icon {
+    width: 70px;
+    height: 70px;
+    display: grid;
+    place-items: center;
+    margin: auto;
+    border-radius: 50%;
+    background: #e6f0e5;
+    color: var(--accent-dark);
+    font-size: 28px;
+}
+
+.modal-box h2 {
+    margin-top: 20px;
+    font-size: 30px;
+    font-weight: 500;
+}
+
+.modal-box p {
+    margin-top: 10px;
+    color: var(--muted);
+    line-height: 1.7;
+    font-size: 13px;
+}
+
+.modal-close {
+    margin-top: 25px;
+    padding: 12px 25px;
+    border: 0;
+    border-radius: 100px;
+    background: var(--text);
+    color: white;
+    cursor: pointer;
+}
+
+/* =========================================================
+   ANIMATIONS
+   ========================================================= */
+
+@keyframes revealUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 1050px) {
+
+    .hero {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hero-visual {
+        min-height: 400px;
+    }
+
+    .donation-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .impact-panel {
+        position: relative;
+        top: auto;
+        min-height: auto;
+    }
+
+    .impact-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .thankyou {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 800px) {
+
+    .navbar {
+        padding: 0 20px;
+    }
+
+    .nav-links a {
+        display: none;
+    }
+
+    .hero {
+        padding: 70px 20px;
+    }
+
+    .section {
+        padding: 65px 20px;
+    }
+
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .amount-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .thankyou {
+        padding: 35px 25px;
+    }
+
+    footer {
+        padding: 25px 20px;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .logo {
+        font-size: 17px;
+    }
+
+    .nav-support {
+        padding: 9px 14px;
+        font-size: 11px;
+    }
+
+    .hero h1 {
+        font-size: 48px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+    }
+
+    .support-card {
+        padding: 28px;
+    }
+
+    .orbit {
+        width: 290px;
+        height: 290px;
+    }
+
+    .donation-box,
+    .impact-panel {
+        padding: 25px;
+    }
+
+    .impact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .address-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .final-cta {
+        margin: 30px 14px 60px;
+        padding: 60px 20px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="blob one"></div>
+<div class="blob two"></div>
+
+<!-- CUSTOM CURSOR -->
+<div class="cursor-dot"></div>
+<div class="cursor-circle"></div>
+
+
+<!-- ======================================================
+     NAVIGATION
+     ====================================================== -->
+
+<nav class="navbar">
+
+    <a href="index.html" class="logo">
+        ARPHAN
+        <small>support the journey</small>
+    </a>
+
+    <div class="nav-links">
+        <a href="#impact">Impact</a>
+        <a href="#support">Support</a>
+        <a href="#how">How it works</a>
+        <a href="#faq">FAQ</a>
+
+        <button
+            class="nav-support"
+            onclick="scrollToDonation()"
+        >
+            Support Arphan
+        </button>
+    </div>
+
+</nav>
+
+
+<!-- ======================================================
+     HERO
+     ====================================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            Support Arphan
+        </div>
+
+        <h1>
+            Help build a
+            <span>better tomorrow.</span>
+        </h1>
+
+        <p class="hero-description">
+            Your support helps Arphan create meaningful opportunities,
+            education, care, resources and experiences for children
+            who need stronger support systems.
+        </p>
+
+        <div class="hero-buttons">
+
+            <button
+                class="primary-button"
+                onclick="scrollToDonation()"
+            >
+                Make a donation →
+            </button>
+
+            <button
+                class="secondary-button"
+                onclick="document.getElementById('impact').scrollIntoView()"
+            >
+                See the impact
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div class="hero-visual">
+
+        <div class="orbit"></div>
+
+        <div class="support-card">
+
+            <div class="support-symbol">
+                ♡
+            </div>
+
+            <h3>
+                Every contribution matters.
+            </h3>
+
+            <p>
+                Whether you support Arphan once or every month,
+                your contribution becomes part of a larger effort
+                to create opportunity and care.
+            </p>
+
+            <div class="mini-stat">
+
+                <div>
+                    <strong>1</strong>
+                    <span>shared mission</span>
+                </div>
+
+                <div>
+                    <strong>∞</strong>
+                    <span>possibilities</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     IMPACT
+     ====================================================== -->
+
+<section class="section" id="impact">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">
+            Where support goes
+        </div>
+
+        <h2>
+            Support that becomes opportunity.
+        </h2>
+
+        <p>
+            Contributions can help Arphan develop and provide
+            programs and resources across different parts of
+            a child's journey.
+        </p>
+
+    </div>
+
+
+    <div class="impact-grid">
+
+        <div class="impact-card">
+
+            <div class="number">01</div>
+
+            <h3>Education</h3>
+
+            <p>
+                Learning resources, educational opportunities
+                and support for continued development.
+            </p>
+
+        </div>
+
+
+        <div class="impact-card">
+
+            <div class="number">02</div>
+
+            <h3>Wellbeing</h3>
+
+            <p>
+                Supporting access to appropriate care,
+                wellbeing resources and healthy development.
+            </p>
+
+        </div>
+
+
+        <div class="impact-card">
+
+            <div class="number">03</div>
+
+            <h3>Growth</h3>
+
+            <p>
+                Skills, activities, mentorship and experiences
+                designed to help young people grow.
+            </p>
+
+        </div>
+
+
+        <div class="impact-card">
+
+            <div class="number">04</div>
+
+            <h3>Opportunity</h3>
+
+            <p>
+                Helping connect young people with opportunities
+                that can expand their future possibilities.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     DONATION
+     ====================================================== -->
+
+<section class="section" id="support">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">
+            Your contribution
+        </div>
+
+        <h2>
+            Choose how you want to support Arphan.
+        </h2>
+
+        <p>
+            Make a one-time contribution or become a monthly
+            supporter and stay connected to the mission.
+        </p>
+
+    </div>
+
+
+    <div class="donation-layout">
+
+
+        <!-- LEFT -->
+
+        <div class="impact-panel">
+
+            <div class="eyebrow">
+                Your support
+            </div>
+
+            <h3>
+                Small acts can create lasting possibilities.
+            </h3>
+
+            <div class="impact-list">
+
+                <div class="impact-item">
+
+                    <div class="impact-icon">♡</div>
+
+                    <div>
+                        <strong>
+                            One-time support
+                        </strong>
+
+                        <p>
+                            Make a contribution whenever
+                            you choose.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="impact-item">
+
+                    <div class="impact-icon">↻</div>
+
+                    <div>
+                        <strong>
+                            Monthly support
+                        </strong>
+
+                        <p>
+                            Help Arphan plan longer-term
+                            programs with recurring support.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="impact-item">
+
+                    <div class="impact-icon">✉</div>
+
+                    <div>
+                        <strong>
+                            Monthly thank-you note
+                        </strong>
+
+                        <p>
+                            Monthly supporters can receive
+                            a physical thank-you note at
+                            their provided delivery address.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="impact-item">
+
+                    <div class="impact-icon">✦</div>
+
+                    <div>
+                        <strong>
+                            Stay connected
+                        </strong>
+
+                        <p>
+                            Receive updates about Arphan's
+                            work and impact.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT DONATION FORM -->
+
+        <div class="donation-box">
+
+            <div class="donation-toggle">
+
+                <button
+                    class="toggle-button active"
+                    id="oneTimeButton"
+                    onclick="setDonationType('one-time')"
+                >
+                    One-time
+                </button>
+
+                <button
+                    class="toggle-button"
+                    id="monthlyButton"
+                    onclick="setDonationType('monthly')"
+                >
+                    Monthly
+                </button>
+
+            </div>
+
+
+            <h3 class="form-title" id="formTitle">
+                Make a one-time contribution
+            </h3>
+
+            <p class="form-description" id="formDescription">
+                Choose an amount that feels right for you.
+            </p>
+
+
+            <!-- AMOUNTS -->
+
+            <div class="amount-grid">
+
+                <button
+                    class="amount"
+                    onclick="selectAmount(this, 500)"
+                >
+                    ₹500
+                </button>
+
+                <button
+                    class="amount selected"
+                    onclick="selectAmount(this, 1000)"
+                >
+                    ₹1,000
+                </button>
+
+                <button
+                    class="amount"
+                    onclick="selectAmount(this, 2500)"
+                >
+                    ₹2,500
+                </button>
+
+                <button
+                    class="amount"
+                    onclick="selectAmount(this, 5000)"
+                >
+                    ₹5,000
+                </button>
+
+            </div>
+
+
+            <input
+                type="number"
+                class="custom-amount"
+                id="customAmount"
+                placeholder="Or enter another amount ₹"
+                min="1"
+            >
+
+
+            <!-- PERSONAL INFORMATION -->
+
+            <div class="field">
+
+                <label>
+                    YOUR NAME
+                </label>
+
+                <input
+                    type="text"
+                    id="donorName"
+                    placeholder="Your full name"
+                >
+
+            </div>
+
+
+            <div class="field">
+
+                <label>
+                    EMAIL
+                </label>
+
+                <input
+                    type="email"
+                    id="donorEmail"
+                    placeholder="you@example.com"
+                >
+
+            </div>
+
+
+            <!-- MONTHLY ADDRESS -->
+
+            <div
+                class="address-section"
+                id="addressSection"
+            >
+
+                <div class="address-title">
+                    ✉ Thank-you note delivery
+                </div>
+
+                <p class="address-description">
+                    Because you selected monthly support,
+                    Arphan can use this address to send your
+                    monthly physical thank-you note.
+                </p>
+
+
+                <div class="field">
+
+                    <label>
+                        ADDRESS
+                    </label>
+
+                    <textarea
+                        id="address"
+                        rows="3"
+                        placeholder="House / flat, street, area"
+                    ></textarea>
+
+                </div>
+
+
+                <div class="address-grid">
+
+                    <div class="field">
+
+                        <label>
+                            CITY
+                        </label>
+
+                        <input
+                            type="text"
+                            id="city"
+                            placeholder="City"
+                        >
+
+                    </div>
+
+
+                    <div class="field">
+
+                        <label>
+                            PIN CODE
+                        </label>
+
+                        <input
+                            type="text"
+                            id="pincode"
+                            placeholder="PIN code"
+                        >
+
+                    </div>
+
+                </div>
+
+
+                <div class="field">
+
+                    <label>
+                        STATE
+                    </label>
+
+                    <input
+                        type="text"
+                        id="state"
+                        placeholder="State"
+                    >
+
+                </div>
+
+            </div>
+
+
+            <button
+                class="donation-submit"
+                onclick="submitDonation()"
+            >
+                Continue to donation →
+            </button>
+
+            <div class="secure-note">
+                🔒 Your information should be handled securely.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     MONTHLY THANK YOU
+     ====================================================== -->
+
+<section class="section">
+
+    <div class="thankyou">
+
+        <div class="thankyou-copy">
+
+            <div class="eyebrow">
+                A small connection
+            </div>
+
+            <h2>
+                A thank-you that reaches your home.
+            </h2>
+
+            <p>
+                Monthly supporters can choose to receive a
+                physical Arphan thank-you note at their
+                provided delivery address each month.
+                It is our way of keeping the connection
+                personal and meaningful.
+            </p>
+
+        </div>
+
+
+        <div class="note-preview">
+
+            <div class="note">
+
+                <div class="note-top">
+
+                    <span>ARPHAN</span>
+                    <span>♡</span>
+
+                </div>
+
+                <h3>
+                    Thank you.
+                </h3>
+
+                <p>
+                    Your continued support helps us keep
+                    building opportunities, care and
+                    meaningful experiences.
+                </p>
+
+                <div class="note-signature">
+                    — Team Arphan
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     HOW IT WORKS
+     ====================================================== -->
+
+<section class="section" id="how">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">
+            How it works
+        </div>
+
+        <h2>
+            Simple for you. Meaningful for Arphan.
+        </h2>
+
+    </div>
+
+
+    <div class="steps">
+
+        <div class="step">
+
+            <div class="step-number">
+                STEP 01
+            </div>
+
+            <h3>
+                Choose your support
+            </h3>
+
+            <p>
+                Select one-time or monthly support
+                and choose the amount you want to contribute.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                STEP 02
+            </div>
+
+            <h3>
+                Complete your donation
+            </h3>
+
+            <p>
+                Continue through the secure payment
+                process when the payment system is connected.
+            </p>
+
+        </div>
+
+
+        <div class="step">
+
+            <div class="step-number">
+                STEP 03
+            </div>
+
+            <h3>
+                Stay connected
+            </h3>
+
+            <p>
+                Monthly supporters can receive a physical
+                thank-you note at their provided address.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     FAQ
+     ====================================================== -->
+
+<section class="section" id="faq">
+
+    <div class="section-heading">
+
+        <div class="eyebrow">
+            Questions
+        </div>
+
+        <h2>
+            Frequently asked questions.
+        </h2>
+
+    </div>
+
+
+    <div class="faq">
+
+
+        <div class="faq-item">
+
+            <button
+                class="faq-question"
+                onclick="toggleFAQ(this)"
+            >
+                What is the difference between one-time
+                and monthly support?
+
+                <span class="faq-plus">+</span>
+            </button>
+
+            <div class="faq-answer">
+                One-time support is a single contribution.
+                Monthly support is a recurring contribution
+                that continues until changed or cancelled.
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button
+                class="faq-question"
+                onclick="toggleFAQ(this)"
+            >
+                Why is an address requested for monthly support?
+
+                <span class="faq-plus">+</span>
+            </button>
+
+            <div class="faq-answer">
+                Monthly supporters can optionally receive a
+                physical Arphan thank-you note at their
+                provided delivery address.
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button
+                class="faq-question"
+                onclick="toggleFAQ(this)"
+            >
+                Can I change or stop monthly support?
+
+                <span class="faq-plus">+</span>
+            </button>
+
+            <div class="faq-answer">
+                The final system should provide supporters
+                with an account area where recurring support
+                can be managed or cancelled.
+            </div>
+
+        </div>
+
+
+        <div class="faq-item">
+
+            <button
+                class="faq-question"
+                onclick="toggleFAQ(this)"
+            >
+                Is this page connected to a payment gateway?
+
+                <span class="faq-plus">+</span>
+            </button>
+
+            <div class="faq-answer">
+                This HTML page is currently a frontend prototype.
+                A real payment gateway and recurring billing
+                system should be connected through the Arphan
+                backend before accepting real donations.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ======================================================
+     FINAL CTA
+     ====================================================== -->
+
+<section class="final-cta">
+
+    <h2>
+        Be part of the journey.
+    </h2>
+
+    <p>
+        Your support can help Arphan continue building
+        opportunities and meaningful support systems.
+    </p>
+
+    <button
+        class="primary-button"
+        onclick="scrollToDonation()"
+    >
+        Support Arphan →
+    </button>
+
+</section>
+
+
+<!-- ======================================================
+     FOOTER
+     ====================================================== -->
+
+<footer>
+
+    <span>
+        © ARPHAN · SUPPORT
+    </span>
+
+    <span>
+        Built with care · Privacy · Safety
+    </span>
+
+</footer>
+
+
+<!-- ======================================================
+     SUCCESS MODAL
+     ====================================================== -->
+
+<div class="modal" id="successModal">
+
+    <div class="modal-box">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h2>
+            Thank you.
+        </h2>
+
+        <p id="successMessage">
+            Your support means a lot to Arphan.
+        </p>
+
+        <button
+            class="modal-close"
+            onclick="window.location.href='index.html'; closeSuccess();"
+        >
+            Back to Arphan
+        </button>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   CUSTOM CURSOR
+   ========================================================= */
+
+const dot =
+    document.querySelector(".cursor-dot");
+
+const circle =
+    document.querySelector(".cursor-circle");
+
+let mouseX = 0;
+let mouseY = 0;
+
+let circleX = 0;
+let circleY = 0;
+
+document.addEventListener("mousemove", function(e) {
+
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    dot.style.left = mouseX + "px";
+    dot.style.top = mouseY + "px";
+
+});
+
+function animateCursor() {
+
+    circleX +=
+        (mouseX - circleX) * .13;
+
+    circleY +=
+        (mouseY - circleY) * .13;
+
+    circle.style.left =
+        circleX + "px";
+
+    circle.style.top =
+        circleY + "px";
+
+    requestAnimationFrame(animateCursor);
+}
+
+animateCursor();
+
+
+/* CURSOR INTERACTION */
+
+document.querySelectorAll(
+    "button, a, input, textarea, .impact-card, .support-card, .note"
+).forEach(element => {
+
+    element.addEventListener("mouseenter", () => {
+        document.body.classList.add("cursor-active");
+    });
+
+    element.addEventListener("mouseleave", () => {
+        document.body.classList.remove("cursor-active");
+    });
+
+});
+
+
+/* =========================================================
+   DONATION TYPE
+   ========================================================= */
+
+let donationType = "one-time";
+let selectedAmount = 1000;
+
+function setDonationType(type) {
+
+    donationType = type;
+
+    const oneTimeButton =
+        document.getElementById("oneTimeButton");
+
+    const monthlyButton =
+        document.getElementById("monthlyButton");
+
+    const addressSection =
+        document.getElementById("addressSection");
+
+    const title =
+        document.getElementById("formTitle");
+
+    const description =
+        document.getElementById("formDescription");
+
+
+    if (type === "monthly") {
+
+        monthlyButton.classList.add("active");
+        oneTimeButton.classList.remove("active");
+
+        addressSection.classList.add("show");
+
+        title.textContent =
+            "Become a monthly supporter";
+
+        description.textContent =
+            "Your recurring support helps Arphan plan for the future.";
+
+    } else {
+
+        oneTimeButton.classList.add("active");
+        monthlyButton.classList.remove("active");
+
+        addressSection.classList.remove("show");
+
+        title.textContent =
+            "Make a one-time contribution";
+
+        description.textContent =
+            "Choose an amount that feels right for you.";
+
+    }
+
+}
+
+
+/* =========================================================
+   AMOUNT SELECTION
+   ========================================================= */
+
+function selectAmount(button, amount) {
+
+    document
+        .querySelectorAll(".amount")
+        .forEach(item => {
+            item.classList.remove("selected");
+        });
+
+    button.classList.add("selected");
+
+    selectedAmount = amount;
+
+    document.getElementById("customAmount").value = "";
+
+}
+
+
+/* CUSTOM AMOUNT */
+
+document
+    .getElementById("customAmount")
+    .addEventListener("input", function() {
+
+        if (this.value) {
+
+            document
+                .querySelectorAll(".amount")
+                .forEach(item => {
+                    item.classList.remove("selected");
+                });
+
+            selectedAmount =
+                Number(this.value);
+        }
+
+    });
+
+
+/* =========================================================
+   SUBMIT DONATION
+   ========================================================= */
+
+function submitDonation() {
+
+    const name =
+        document.getElementById("donorName").value.trim();
+
+    const email =
+        document.getElementById("donorEmail").value.trim();
+
+    const customAmount =
+        document.getElementById("customAmount").value;
+
+    const amount =
+        customAmount
+            ? Number(customAmount)
+            : selectedAmount;
+
+
+    if (!name) {
+        alert("Please enter your name.");
+        return;
+    }
+
+    if (!email) {
+        alert("Please enter your email.");
+        return;
+    }
+
+    if (!amount || amount <= 0) {
+        alert("Please choose a valid donation amount.");
+        return;
+    }
+
+
+    /* MONTHLY VALIDATION */
+
+    if (donationType === "monthly") {
+
+        const address =
+            document.getElementById("address").value.trim();
+
+        const city =
+            document.getElementById("city").value.trim();
+
+        const state =
+            document.getElementById("state").value.trim();
+
+        const pincode =
+            document.getElementById("pincode").value.trim();
+
+
+        if (
+            !address ||
+            !city ||
+            !state ||
+            !pincode
+        ) {
+
+            alert(
+                "Please complete the delivery address for your monthly thank-you note."
+            );
+
+            return;
+        }
+
+    }
+
+
+    /* DEMO SUCCESS */
+
+    const modal =
+        document.getElementById("successModal");
+
+    const message =
+        document.getElementById("successMessage");
+
+
+    if (donationType === "monthly") {
+
+        message.textContent =
+            `Thank you, ${name}. Your monthly support of ₹${amount.toLocaleString("en-IN")} has been prepared. Your provided address will be used for the monthly thank-you note once the real donation system is connected.`;
+
+    } else {
+
+        message.textContent =
+            `Thank you, ${name}. Your one-time contribution of ₹${amount.toLocaleString("en-IN")} has been prepared. The payment gateway will be connected to this experience through the Arphan backend.`;
+
+    }
+
+
+    modal.classList.add("show");
+
+}
+
+
+/* =========================================================
+   SUCCESS MODAL
+   ========================================================= */
+
+function closeSuccess() {
+
+    document
+        .getElementById("successModal")
+        .classList.remove("show");
+
+}
+
+
+/* =========================================================
+   SCROLL
+   ========================================================= */
+
+function scrollToDonation() {
+
+    document
+        .getElementById("support")
+        .scrollIntoView({
+            behavior: "smooth"
+        });
+
+}
+
+
+/* =========================================================
+   FAQ
+   ========================================================= */
+
+function toggleFAQ(button) {
+
+    const item =
+        button.parentElement;
+
+    document
+        .querySelectorAll(".faq-item")
+        .forEach(other => {
+
+            if (other !== item) {
+                other.classList.remove("open");
+            }
+
+        });
+
+    item.classList.toggle("open");
+
+}
+
+
+/* =========================================================
+   ESCAPE MODAL
+   ========================================================= */
+
+document.addEventListener("keydown", function(e) {
+
+    if (e.key === "Escape") {
+        closeSuccess();
+    }
+
+});
+
+
+/* =========================================================
+   MODAL BACKDROP
+   ========================================================= */
+
+document
+    .getElementById("successModal")
+    .addEventListener("click", function(e) {
+
+        if (e.target === this) {
+            closeSuccess();
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
+

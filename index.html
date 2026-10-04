@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ARPHAN — From Care. To Family. To a Future.</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <a class="brand" href="#home"><span>✦</span> ARPHAN</a>
+    <nav>
+      <a href="#mission">Mission</a>
+      <a href="#care">Care</a>
+      <a href="#future">Future</a>
+      <a href="#family">Family</a>
+    </nav>
+    <div class="nav-actions">
+      <a class="nav-login" href="login.html">Login</a>
+      <a class="nav-btn" href="Supportarphan.html">Support Arphan</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">CHILD WELFARE • SAFETY • OPPORTUNITY</p>
+        <h1>Every child deserves<br><span>a future worth dreaming about.</span></h1>
+        <p class="hero-text">ARPHAN connects care, education, healthcare, experiences, family support and future opportunities into one child-first ecosystem.</p>
+        <div class="actions">
+          <button class="primary" onclick="scrollToSection('mission')">Explore Arphan <span>→</span></button>
+          <a class="secondary" href="Supportarphan.html">Become a supporter</a>
+          <a class="login-link" href="login.html">Login</a>
+        </div>
+      </div>
+      <div class="hero-card" id="hero-visual">
+        <div class="orb"></div>
+        <div class="photo-shell">
+          <img id="hero-photo" alt="Children smiling together" />
+        </div>
+        <div class="floating-card card-one"><b>CARE</b><small>Health • Food • Safety</small></div>
+        <div class="floating-card card-two"><b>LEARN</b><small>Education • Skills • Mentors</small></div>
+        <div class="floating-card card-three"><b>GROW</b><small>Family • Opportunity • Future</small></div>
+        <div class="hero-quote">“A family is chosen to give a child a safe home — not a child to satisfy a family's desire.”</div>
+      </div>
+    </section>
+
+    <section id="mission" class="section mission">
+      <div class="section-label">01 / THE MISSION</div>
+      <div class="two-col">
+        <div>
+          <h2>More than a roof.<br><em>A whole childhood.</em></h2>
+        </div>
+        <div>
+          <p class="lead">Arphan is designed around the idea that child welfare is not only about placement. It is about safety, health, learning, memories, confidence, belonging and a path toward independence.</p>
+          <div class="principles">
+            <div><strong>01</strong><span>Best interests of the child first.</span></div>
+            <div><strong>02</strong><span>Privacy and safeguarding by design.</span></div>
+            <div><strong>03</strong><span>Funding never influences placement decisions.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="care" class="section dark">
+      <div class="section-label">02 / ARPHAN CARE</div>
+      <h2>Build the foundation<br><em>for a safe childhood.</em></h2>
+      <div class="feature-grid">
+        <article><span>♡</span><h3>Healthcare</h3><p>Checkups, vaccinations, medical needs and follow-ups through authorized professionals.</p></article>
+        <article><span>◌</span><h3>Nutrition</h3><p>Food-quality monitoring, dietary needs and nutrition support tailored to individual needs.</p></article>
+        <article><span>⌂</span><h3>Safety</h3><p>Private wellbeing check-ins, safeguarding reports, escalation and professional follow-up.</p></article>
+        <article><span>✎</span><h3>Education</h3><p>School support, digital learning, tutoring, quizzes, skills and scholarships.</p></article>
+        <article><span>★</span><h3>Childhood</h3><p>Sports, art, music, games, festivals, competitions and meaningful experiences.</p></article>
+        <article><span>↗</span><h3>Experiences</h3><p>Museums, science centres, universities, nature and educational trips.</p></article>
+      </div>
+    </section>
+
+    <section id="future" class="section">
+      <div class="section-label">03 / ARPHAN FUTURE</div>
+      <div class="future-layout">
+        <div>
+          <h2>From curiosity<br><em>to possibility.</em></h2>
+          <p class="lead">Children should be able to discover what they love before they are expected to choose a career.</p>
+          <button class="primary" onclick="openModal('program')">Explore programs →</button>
+        </div>
+        <div class="path">
+          <div><b>01</b><span>Discover</span><small>Science • Art • Sports • Technology</small></div>
+          <div><b>02</b><span>Learn</span><small>Skills • Courses • Projects • Mentors</small></div>
+          <div><b>03</b><span>Build</span><small>Competitions • Portfolios • Experiences</small></div>
+          <div><b>04</b><span>Launch</span><small>Scholarships • Careers • Independence</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="family" class="section family">
+      <div class="section-label">04 / ARPHAN FAMILY</div>
+      <div class="family-box">
+        <div>
+          <p class="eyebrow">CHILD-FIRST FAMILY SUPPORT</p>
+          <h2>Safe homes.<br><em>Responsible processes.</em></h2>
+        </div>
+        <div>
+          <p>Arphan should never become a public marketplace for children. Family applications, verification, authorized matching, legal processes and post-placement support must follow applicable law and competent child-protection authorities.</p>
+          <button class="secondary light" onclick="openModal('family')">Family portal</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dashboard">
+      <div class="section-label">05 / PLATFORM</div>
+      <h2>One secure ecosystem.</h2>
+      <div class="dashboard-grid">
+        <div class="dash-card main-dash">
+          <div class="dash-top"><span>ARPHAN CARE</span><span class="status">● Secure</span></div>
+          <h3>Today's overview</h3>
+          <div class="metrics">
+            <div><b>24</b><small>Active support plans</small></div>
+            <div><b>18</b><small>Education sessions</small></div>
+            <div><b>03</b><small>Follow-ups</small></div>
+          </div>
+          <div class="progress"><span style="width:78%"></span></div>
+          <small>Weekly program completion · 78%</small>
+        </div>
+        <div class="dash-card">
+          <span class="icon">🛡️</span><h3>Safeguarding</h3><p>Private reporting and professional escalation workflows.</p><button onclick="openModal('safety')">View workflow</button>
+        </div>
+        <div class="dash-card">
+          <span class="icon">🎓</span><h3>Education</h3><p>Learning progress, skills, resources and opportunities.</p><button onclick="openModal('education')">View learning</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <p class="eyebrow">BUILD THE FUTURE WITH US</p>
+      <h2>Care today.<br><em>Opportunity tomorrow.</em></h2>
+      <p>Arphan can grow through responsible partnerships, CSR, grants, philanthropy and sustainable technology.</p>
+      <a class="primary" href="Supportarphan.html">Partner with Arphan →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="brand"><span>✦</span> ARPHAN</div>
+    <p>From Care. To Family. To a Future.</p>
+    <small>Built for care, safety, and opportunity.</small>
+  </footer>
+
+  <div id="modal" class="modal" onclick="closeModal(event)">
+    <div class="modal-box">
+      <button class="close" onclick="closeModal()">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <div class="cursor cursor-dot" aria-hidden="true"></div>
+  <div class="cursor cursor-ring" aria-hidden="true"></div>
+  <div id="dust-layer" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
