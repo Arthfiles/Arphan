@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+style.css/
+classcode.code-workspace/
+
+
+supportarphan.html/
+image/
+script.js/
